@@ -1,0 +1,31 @@
+﻿@model List<OnlineQuizApp.Models.Quiz>  
+
+<h2>Welcome to Online Quiz</h2>
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <p>
+        <a href="/Account/Login" class="btn">Login</a>
+        <a href="/Account/Register" class="btn">Register Now</a>
+    </p>
+}
+else
+{
+    <p>Welcome, @User.Identity.Name!
+        <form method="post" asp-controller="Account" asp-action="Logout" style="display:inline">
+            <button type="submit" class="btn">Logout</button>
+        </form>
+    </p>
+}
+@if (Model != null && Model.Any())
+{
+    foreach (var quiz in Model)
+    {
+        <div>@quiz.Title</div>
+    }
+}
+else
+{
+    <p>No quizzes available.</p>
+}
+

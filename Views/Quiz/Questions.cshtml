@@ -1,0 +1,50 @@
+﻿@model OnlineQuizApp.Models.Question
+@{
+    ViewData["Title"] = "Question";
+    var attemptId = (int)ViewBag.AttemptId;
+    var index = (int)ViewBag.QuestionIndex;
+    var remaining = (int)ViewBag.RemainingSeconds;
+}
+<h3>Question @(index + 1)</h3>
+<div id="timer">Time left: <span id="sec">@remaining</span> seconds</div>
+<form asp-action="SubmitAnswer" method="post">
+    <input type="hidden" name="attemptId" value="@attemptId" />
+    <input type="hidden" name="questionId" value="@Model.Id" />
+    <div>
+        <p>@Model.Text</p>
+        @for (int i = 0; i < Model.Options.Count; i++)
+        {
+            <div>
+                <input type="radio" name="selectedOptionId" value="@Model.Options[i].Id" id="opt@i" />
+                <label for="opt@i">@Model.Options[i].Text</label>
+            </div>
+        }
+    </div>
+
+    <input type="hidden" name="nextIndex" value="@(index + 1)" />
+    <button type="submit">Next</button>
+    <button type="submit" name="submit" value="true">Submit Quiz</button>
+</form>
+
+<script>
+    var seconds = @remaining;
+    var secEl = document.getElementById('sec');
+    var attemptId = @attemptId;
+    var questionIndex = @index;
+
+    setInterval(function() {
+        seconds--;
+        secEl.innerText = seconds;
+        if (seconds <= 0) {
+            // auto submit by navigating to server-side submit endpoint
+            // We'll submit a small POST via fetch to finalize
+            fetch('/Quiz/SubmitAnswer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ attemptId: attemptId, questionId: @Model.Id, selectedOptionId: -1, submit: true })
+            }).then(() => {
+                window.location.href = '/Quiz/Result?attemptId=' + attemptId;
+            });
+        }
+    }, 1000);
+</script>

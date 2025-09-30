@@ -1,0 +1,17 @@
+﻿@model IEnumerable<OnlineQuizApp.Models.Quiz>
+<h2>Manage Quizzes</h2>
+<a href="/Admin/CreateQuiz" class="btn">Create New Quiz</a>
+<table>
+    <tr><th>Title</th><th>Actions</th></tr>
+    @foreach (var q in Model)
+    {
+        <tr>
+            <td>@q.Title</td>
+            <td>
+                <a href="/Admin/EditQuiz/@q.Id">Edit</a> |
+                <a href="/Admin/DeleteQuiz/@q.Id">Delete</a> |
+                <a href="/Admin/Questions/@q.Id">Questions</a>
+            </td>
+        </tr>
+    }
+</table>

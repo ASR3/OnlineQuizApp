@@ -1,0 +1,36 @@
+﻿@model OnlineQuizApp.Models.ViewModels.RegisterVm
+@{
+    ViewData["Title"] = "Register";
+}
+<div class="card form-card">
+    <h2>Register</h2>
+    <form asp-action="Register" method="post">
+        <label>Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="field-validation"></span>
+
+
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="field-validation"></span>
+
+
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" class="field-validation"></span>
+
+
+        <label>Confirm Password</label>
+        <input asp-for="ConfirmPassword" type="password" />
+        <span asp-validation-for="ConfirmPassword" class="field-validation"></span>
+
+
+        <button class="btn" type="submit">Register</button>
+    </form>
+    <div class="muted">Already have an account? <a href="/Account/Login">Login</a></div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

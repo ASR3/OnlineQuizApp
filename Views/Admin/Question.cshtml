@@ -1,0 +1,16 @@
+﻿@model IEnumerable<OnlineQuizApp.Models.Question>
+<h2>Manage Questions</h2>
+<a href="/Admin/CreateQuestion?quizId=@ViewBag.QuizId" class="btn">Add Question</a>
+<table>
+    <tr><th>Text</th><th>Actions</th></tr>
+    @foreach (var q in Model)
+    {
+        <tr>
+            <td>@q.Text</td>
+            <td>
+                <a href="/Admin/EditQuestion/@q.Id">Edit</a> |
+                <a href="/Admin/DeleteQuestion/@q.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

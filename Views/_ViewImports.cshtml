@@ -1,0 +1,36 @@
+﻿@using OnlineQuizApp
+@using OnlineQuizApp.Models
+@using OnlineQuizApp.Models.ViewModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Online Quiz</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a href="/Quiz/List">Quizzes</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="/Admin/Index">Admin</a>
+                }
+                <a href="/Account/Logout">Logout (@User.Identity.Name)</a>
+            }
+            else
+            {
+                <a href="/Account/Login">Login</a>
+                <a href="/Account/Register">Register</a>
+            }
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

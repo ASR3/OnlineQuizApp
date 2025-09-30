@@ -1,0 +1,20 @@
+﻿@model OnlineQuizApp.Models.UserAttempt
+<h2>Result</h2>
+<p>Quiz: @Model.Quiz.Title</p>
+<p>Score: @Model.Score</p>
+<p>Status: @Model.Status</p>
+<p>Start: @Model.StartTime.ToLocalTime()</p>
+<p>End: @Model.EndTime?.ToLocalTime()</p>
+<hr />
+<h3>Answers</h3>
+<table>
+    <tr><th>Question</th><th>Your Answer</th><th>Correct</th></tr>
+    @foreach (var a in Model.Answers)
+    {
+        <tr>
+            <td>@a.Question.Text</td>
+            <td>@a.SelectedOption?.Text</td>
+            <td>@(a.IsCorrect ? "Yes" : "No")</td>
+        </tr>
+    }
+</table>
