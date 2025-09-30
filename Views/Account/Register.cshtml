@@ -2,34 +2,51 @@
 @{
     ViewData["Title"] = "Register";
 }
-<div class="card form-card">
-    <h2>Register</h2>
-    <form asp-action="Register" method="post">
-        <label>Name</label>
-        <input asp-for="Name" />
-        <span asp-validation-for="Name" class="field-validation"></span>
 
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">📝 Create an Account</h3>
 
-        <label>Email</label>
-        <input asp-for="Email" />
-        <span asp-validation-for="Email" class="field-validation"></span>
+                <form asp-action="Register" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Full Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter your full name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
 
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
 
-        <label>Password</label>
-        <input asp-for="Password" type="password" />
-        <span asp-validation-for="Password" class="field-validation"></span>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
 
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Re-enter your password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
 
-        <label>Confirm Password</label>
-        <input asp-for="ConfirmPassword" type="password" />
-        <span asp-validation-for="ConfirmPassword" class="field-validation"></span>
+                    <button type="submit" class="btn btn-success w-100">Register</button>
+                </form>
 
+                <hr />
 
-        <button class="btn" type="submit">Register</button>
-    </form>
-    <div class="muted">Already have an account? <a href="/Account/Login">Login</a></div>
+                <div class="text-center">
+                    <span class="text-muted">Already have an account?</span>
+                    <a asp-controller="Account" asp-action="Login" class="ms-1">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

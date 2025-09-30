@@ -1,31 +1,54 @@
-﻿@model List<OnlineQuizApp.Models.Quiz>  
+﻿@model List<OnlineQuizApp.Models.Quiz>
 
-<h2>Welcome to Online Quiz</h2>
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
 
-@if (!User.Identity.IsAuthenticated)
-{
-    <p>
-        <a href="/Account/Login" class="btn">Login</a>
-        <a href="/Account/Register" class="btn">Register Now</a>
-    </p>
-}
-else
-{
-    <p>Welcome, @User.Identity.Name!
-        <form method="post" asp-controller="Account" asp-action="Logout" style="display:inline">
-            <button type="submit" class="btn">Logout</button>
-        </form>
-    </p>
-}
-@if (Model != null && Model.Any())
-{
-    foreach (var quiz in Model)
-    {
-        <div>@quiz.Title</div>
-    }
-}
-else
-{
-    <p>No quizzes available.</p>
-}
+            <h2 class="mb-4 text-primary">🎯 Welcome to Online Quiz</h2>
 
+            @if (!User.Identity.IsAuthenticated)
+            {
+                <div class="alert alert-info">
+                    <strong>Hello!</strong> Please login or register to access quizzes.
+                </div>
+                <p>
+                    <a href="/Account/Login" class="btn btn-primary me-2">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    <a href="/Account/Register" class="btn btn-outline-success">
+                        <i class="bi bi-person-plus"></i> Register Now
+                    </a>
+                </p>
+            }
+            
+            <hr />
+
+            @if (Model != null && Model.Any())
+            {
+                <h4 class="mb-3">Available Quizzes</h4>
+                <div class="row">
+                    @foreach (var quiz in Model)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-3">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">@quiz.Title</h5>
+                                    <p class="card-text text-muted">Test your knowledge with this quiz.</p>
+                                    <a href="/Quiz/Start/@quiz.Id" class="btn btn-outline-primary w-100">
+                                        Start Quiz
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    🚨 No quizzes available at the moment. Please check back later.
+                </div>
+            }
+        </div>
+    </div>
+</div>

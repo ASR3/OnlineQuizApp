@@ -18,6 +18,7 @@ namespace OnlineQuizApp.Controllers
             return View();
         }
 
+        [Route("privacy")]
         public IActionResult Privacy()
         {
             return View();

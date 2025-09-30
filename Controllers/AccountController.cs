@@ -14,6 +14,7 @@ namespace OnlineQuizApp.Controllers
     {
         private readonly AppDbContext _db;
         public AccountController(AppDbContext db) { _db = db; }
+        [Route("register")]
         public IActionResult Register() => View();
 
         [HttpPost]

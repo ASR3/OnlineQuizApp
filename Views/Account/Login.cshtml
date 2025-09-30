@@ -1,26 +1,40 @@
 ﻿@model OnlineQuizApp.Models.ViewModels.LoginVm
 @{
-ViewData["Title"] = "Login";
+    ViewData["Title"] = "Login";
 }
-<div class="card form-card">
-<h2>Login</h2>
-<form asp-action="Login" method="post">
-<label>Email</label>
-<input asp-for="Email" />
-<span asp-validation-for="Email" class="field-validation"></span>
 
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">🔐 Login</h3>
+                <form asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
 
-<label>Password</label>
-<input asp-for="Password" type="password" />
-<span asp-validation-for="Password" class="field-validation"></span>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
 
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
 
-<button class="btn" type="submit">Login</button>
-</form>
-<div class="muted">Don't have an account? <a href="/Account/Register">Register</a></div>
+                <hr />
+
+                <div class="text-center">
+                    <span class="text-muted">Don’t have an account?</span>
+                    <a asp-controller="Account" asp-action="Register" class="ms-1">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-
 @section Scripts {
-<partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial" />
 }
