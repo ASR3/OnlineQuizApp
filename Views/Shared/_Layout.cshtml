@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/OnlineQuizApp.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    
+
     <style>
         body {
             min-height: 100vh;
@@ -73,18 +73,28 @@
     </style>
 </head>
 <body>
+    @{
+        var isAuthenticated = User.Identity.IsAuthenticated;
+    }
     <div class="wrapper">
         <!-- Sidebar -->
         <div class="sidebar">
-            <h4 class="text-center py-3">OnlineQuizApp</h4>
+            <a class="text-center" href="/">
+                <i class="fas fa-clipboard-list fa-2x"></i>
+                OnlineQuizApp
+            </a>
+            @if (isAuthenticated)
+            {
+                <a>Welcome @User.Identity.Name</a>
+            }
             @* <a asp-controller="Home" asp-action="Index">🏠 Home</a> *@
-            @if (!User.Identity.IsAuthenticated)
+            @if (!isAuthenticated)
             {
                 <a asp-controller="Account" asp-action="Login">🔑 Login</a>
                 <a asp-controller="Account" asp-action="Register">📝 Register</a>
             }
             <a asp-controller="Home" asp-action="Privacy">🔒 Privacy</a>
-            @if (User.Identity.IsAuthenticated)
+            @if (isAuthenticated)
             {
                 <a asp-controller="Account" asp-action="Logout">
                     <i class="fas fa-sign-out-alt"></i>
@@ -107,9 +117,9 @@
         </div>
     </div>
 
-    <footer class="text-muted">
+    <footer class="text-muted text-center">
         <div>
-            &copy; 2025 - OnlineQuizApp -
+            &copy; @DateTime.UtcNow.Year - OnlineQuizApp -
             <a asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>

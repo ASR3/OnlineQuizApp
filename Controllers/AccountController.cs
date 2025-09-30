@@ -14,6 +14,7 @@ namespace OnlineQuizApp.Controllers
     {
         private readonly AppDbContext _db;
         public AccountController(AppDbContext db) { _db = db; }
+        
         [Route("register")]
         public IActionResult Register() => View();
 
@@ -67,9 +68,10 @@ namespace OnlineQuizApp.Controllers
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)) return Redirect(returnUrl);
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Quiz");
         }
 
+        [Route("logout")]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);

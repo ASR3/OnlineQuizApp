@@ -1,0 +1,39 @@
+﻿@model IEnumerable<OnlineQuizApp.Models.Quiz>
+
+@{
+    ViewData["Title"] = "Quizzes";
+}
+
+<h2>Available Quizzes</h2>
+
+@if (!Model.Any())
+{
+    <p>No quizzes available right now.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Duration (minutes)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var quiz in Model)
+            {
+                <tr>
+                    <td>@quiz.Title</td>
+                    <td>@quiz.Description</td>
+                    <td>@quiz.DurationMinutes</td>
+                    <td>
+                        <a asp-controller="Quiz" asp-action="Details" asp-route-id="@quiz.Id" class="btn btn-primary">View</a>
+                        <a asp-controller="Quiz" asp-action="Take" asp-route-id="@quiz.Id" class="btn btn-success">Take Quiz</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

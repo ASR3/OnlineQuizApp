@@ -13,7 +13,8 @@ namespace OnlineQuizApp.Controllers
         private readonly AppDbContext _db;
         public QuizController(AppDbContext db) { _db = db; }
 
-        public async Task<IActionResult> List()
+        [Route("quiz")]
+        public async Task<IActionResult> Index()
         {
             var quizzes = await _db.Quizzes.Where(q => q.IsActive).ToListAsync();
             return View(quizzes);
